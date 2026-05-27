@@ -1,0 +1,12 @@
+name: RoyCommandDelay
+version: 1.0.0
+main: com.orenai.roycommanddelay.RoyCommandDelay
+api-version: 1.19
+author: OreNai
+description: Lưu trữ và thực thi lệnh console khi người chơi online.
+softdepend: [PlaceholderAPI]
+commands:
+  rcd:
+    description: Lệnh chính của RoyCommandDelay
+    permission: roycommanddelay.admin
+    usage: /rcd [reload|info|command]

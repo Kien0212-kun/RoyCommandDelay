@@ -1,0 +1,5 @@
+# Cấu hình hệ thống RoyCommandDelay
+settings:
+  # Thời gian delay (tính bằng tick, 20 ticks = 1 giây) trước khi thực thi lệnh khi người chơi vừa vào mạng.
+  # Điều này giúp đảm bảo dữ liệu người chơi đã tải xong hoàn toàn.
+  execute-delay-ticks: 20

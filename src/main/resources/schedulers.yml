@@ -1,0 +1,135 @@
+# ==============================================================================================
+#                      HƯỚNG DẪN CẤU HÌNH HỆ THỐNG SCHEDULERS (LÊN LỊCH CHẠY LỆNH)
+# ==============================================================================================
+#
+# 1. CẤU HÌNH CHỐNG LAG (settings.delay):
+#    - Khi có quá nhiều lệnh chạy cùng 1 lúc (Ví dụ: phát quà cho toàn bộ server), máy chủ dễ bị giật lag.
+#    - 'delay' là khoảng cách thời gian giữa mỗi lệnh khi thực thi (Tính bằng tick: 20 ticks = 1 giây).
+#    - Ví dụ nếu đặt 'delay: 2': Lệnh 1 chạy -> Đợi 2 ticks -> Lệnh 2 chạy -> Đợi 2 ticks -> Lệnh 3 chạy...
+#    - Đặt bằng 0 nếu bạn muốn toàn bộ lệnh được thực thi ngay lập tức trong cùng 1 thời điểm.
+#
+# 2. CÁC ĐỊNH DẠNG THỜI GIAN ĐƯỢC HỖ TRỢ (time):
+#    Hệ thống tự động nhận diện thông minh 3 kiểu cấu hình sau:
+#
+#    Kiểu A: Đầy đủ ngày giờ (Chạy duy nhất 1 lần chính xác)
+#      - Công thức: "<Giờ>:<Phút>:<Giây> - <Ngày>/<Tháng>/<Năm>"
+#      - Ví dụ: "05:01:20 - 24/05/2026" -> Chạy đúng vào 5h 1ph 20s ngày 24/05/2026.
+#
+#    Kiểu B: Chỉ có giờ (Tự động lặp lại HÀNG NGÀY vào khung giờ đó)
+#      - Công thức: "<Giờ>:<Phút>:<Giây>"
+#      - Ví dụ: "12:00:00" -> Cứ đến 12h trưa mỗi ngày hệ thống sẽ tự động kích hoạt.
+#
+#    Kiểu C: Chỉ có ngày (Tự động chạy vào lúc 00:00:00 ngày được chọn)
+#      - Công thức: "<Ngày>/<Tháng>/<Năm>"
+#      - Ví dụ: "01/06/2026" -> Chạy vào lúc 0 giờ 0 phút 0 giây (Nửa đêm) ngày 01/06/2026.
+#
+#    * BẮT BUỘC: Các số nhỏ hơn 10 phải thêm số 0 ở trước (Ví dụ: 05, 01... chứ không được ghi 5, 1).
+# 3. DANH SÁCH LỆNH (commands):
+#    - Toàn bộ lệnh sẽ được thực thi dưới quyền CONSOLE (Hệ thống). Không cần thêm dấu "/" ở đầu lệnh.
+#    - Hỗ trợ mã màu Minecraft dạng cổ điển (&a, &b...) và Hex Color (&#00ffcc) cho lệnh broadcast.
+#    - Hỗ trợ PlaceholderAPI toàn cục (Global Placeholders) như: %server_online%, %tps_1%...
+#      (Lưu ý: Vì chạy từ Console nên không hỗ trợ các biến riêng lẻ của người chơi như %player_name%).
+#
+# ==============================================================================================
+
+settings:
+  # Độ trễ giữa mỗi lệnh (tính bằng tick). Khuyên dùng: 1 đến 5 để chống lag tối ưu.
+  delay: 2
+
+schedulers:
+  # Tên định danh (ID) của sự kiện, viết liền không dấu, không trùng nhau.
+  reload_1:
+    time:
+      - "11:45:00"
+    commands:
+      - "bc &#00ffcc[ROYMC] &c&lᴛʜôɴɢ ʙáᴏ ᴍáʏ ᴄʜủ ꜱẽ ᴛự độɴɢ ʀᴇꜱᴇᴛ ꜱᴀᴜ 15 ᴘʜúᴛ ɴữᴀ!"
+  reload_2:
+    time:
+      - "11:50:00"
+    commands:
+      - "bc &#00ffcc[ROYMC] &c&lᴛʜôɴɢ ʙáᴏ ᴍáʏ ᴄʜủ ꜱẽ ᴛự độɴɢ ʀᴇꜱᴇᴛ ꜱᴀᴜ 10 ᴘʜúᴛ ɴữᴀ!"
+  reload_3:
+    time:
+      - "11:55:00"
+    commands:
+      - "bc &#00ffcc[ROYMC] &c&lᴛʜôɴɢ ʙáᴏ ᴍáʏ ᴄʜủ ꜱẽ ᴛự độɴɢ ʀᴇꜱᴇᴛ ꜱᴀᴜ 5 ᴘʜúᴛ ɴữᴀ!"
+  reload_4:
+    time:
+      - "11:59:00"
+    commands:
+      - "bc &#00ffcc[ROYMC] &c&lᴛʜôɴɢ ʙáᴏ ᴍáʏ ᴄʜủ ꜱẽ ᴛự độɴɢ ʀᴇꜱᴇᴛ ꜱᴀᴜ 1 ᴘʜúᴛ ɴữᴀ!"
+  reload_5:
+    time:
+      - "12:00:00"
+    commands:
+      - "save-all"
+      - "reload confirm"
+
+  koth:
+    time:
+      - "8:00:00"
+      - "12:00:00"
+      - "15:00:00"
+      - "18:00:00"
+      - "21:00:00"
+    commands:
+      - "koth now koth"
+
+  kickall:
+    time:
+      - "17:45:00 - 01/06/2026"
+    commands:
+      - "kickall"
+      - "whitelist on"
+  trao_thuong_top:
+    time:
+      - "18:00:00 - 01/06/2026"
+    commands:
+      - "bc &a[ROYMC] &eĐang tiến hành phát thưởng tự động cho các người chơi trong top!"
+
+      # ================= BẢNG XẾP HẠNG: ISLAND (TOP ISLAND) =================
+      # Top 1 Island
+      - "rcd command %roytopitem_top_1% p give %player_name% 300"
+      - "rcd command %roytopitem_top_1% lp user %player_name% permission settemp top1island.tag true 30d"
+      # Top 2 Island
+      - "rcd command %roytopitem_top_2% p give %player_name% 200"
+      - "rcd command %roytopitem_top_2% lp user %player_name% permission settemp top2island.tag true 30d"
+      # Top 3 Island
+      - "rcd command %roytopitem_top_3% p give %player_name% 100"
+      - "rcd command %roytopitem_top_3% lp user %player_name% permission settemp top3island.tag true 30d"
+      # Top 4 Island
+      - "rcd command %roytopitem_top_4% p give %player_name% 70"
+      # Top 5 Island
+      - "rcd command %roytopitem_top_5% p give %player_name% 50"
+
+      # ================= BẢNG XẾP HẠNG: PHÓ BẢN (TOP PHOBAN) =================
+      # Top 1 Phó Bản
+      - "rcd command %PhoBanPro_top_name_1% p give %player_name% 100"
+      - "rcd command %PhoBanPro_top_name_1% lp user %player_name% permission settemp top1phoban.tag true 30d"
+      # Top 2 Phó Bản
+      - "rcd command %PhoBanPro_top_name_2% p give %player_name% 70"
+      - "rcd command %PhoBanPro_top_name_2% lp user %player_name% permission settemp top2phoban.tag true 30d"
+      # Top 3 Phó Bản
+      - "rcd command %PhoBanPro_top_name_3% p give %player_name% 50"
+      - "rcd command %PhoBanPro_top_name_3% lp user %player_name% permission settemp top3phoban.tag true 30d"
+      # Top 4 Phó Bản
+      - "rcd command %PhoBanPro_top_name_4% p give %player_name% 30"
+      # Top 5 Phó Bản
+      - "rcd command %PhoBanPro_top_name_5% p give %player_name% 10"
+
+      # ================= BẢNG XẾP HẠNG: DONATE (TOP DONATE) =================
+      # Top 1 Donate
+      - "rcd command %roynhanxu_topnapt3_donate_total_top1_player% p give %player_name% 300"
+      - "rcd command %roynhanxu_topnapt3_donate_total_top1_player% lp user %player_name% permission settemp top1donate.tag true 30d"
+      # Top 2 Donate
+      - "rcd command %roynhanxu_topnapt3_donate_total_top2_player% p give %player_name% 200"
+      - "rcd command %roynhanxu_topnapt3_donate_total_top2_player% lp user %player_name% permission settemp top2donate.tag true 30d"
+      # Top 3 Donate
+      - "rcd command %roynhanxu_topnapt3_donate_total_top3_player% p give %player_name% 100"
+      - "rcd command %roynhanxu_topnapt3_donate_total_top3_player% lp user %player_name% permission settemp top3donate.tag true 30d"
+      # Top 4 Donate
+      - "rcd command %roynhanxu_topnapt3_donate_total_top4_player% p give %player_name% 70"
+      # Top 5 Donate
+      - "rcd command %roynhanxu_topnapt3_donate_total_top5_player% p give %player_name% 50"
+
+      - "bc &a[ROYMC] &ePhần thưởng Đặc Biệt đã được phát xong! Cảm ơn các bạn đã đồng hành cùng máy chủ."

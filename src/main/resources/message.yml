@@ -1,0 +1,18 @@
+prefix: "&#00ffcc[RoyCommandDelay] &r"
+no-permission: "&#ff3333Bạn không có quyền sử dụng lệnh này!"
+reload-success: "&#33ff33Đã tải lại cấu hình và tin nhắn thành công!"
+player-offline: "&#ffaa00Người chơi &e%player% &#ffaa00đang offline. Lệnh đã được lưu vào hàng đợi."
+command-added: "&#33ff33Đã thêm lệnh vào hàng đợi thành công cho &e%player%&a."
+invalid-syntax: "&#ff3333Sai cú pháp! Sử dụng: /rcd command <player> <lệnh>"
+unknown-subcommand: "&#ff3333Không tìm thấy lệnh con này. Hãy dùng /rcd info để xem hướng dẫn."
+
+info-message:
+  - "&#00ffcc====================================="
+  - "  &bPlugin: &fRoyCommandDelay"
+  - "  &bTác giả: &eOreNaiDauCacDitConMeMay"
+  - "  &bPhiên bản: &a1.0.0 (Hỗ trợ 1.19.4+)"
+  - "  &bCách dùng:"
+  - "  &f- /rcd info &7: Xem thông tin plugin"
+  - "  &f- /rcd reload &7: Tải lại cấu hình"
+  - "  &f- /rcd command <player> <cmd> &7: Lên lịch lệnh"
+  - "&#00ffcc====================================="

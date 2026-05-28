@@ -1,6 +1,6 @@
-# ⚡ RoyCommandDelay ⚡
-
 <div align="center">
+
+<h1>⚡ RoyCommandDelay ⚡</h1>
 
 <p>
   <img alt="Version" src="https://img.shields.io/badge/version-1.0-gold?style=for-the-badge"/>
